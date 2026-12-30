@@ -45,7 +45,7 @@ It is made for companies whose internal common data environment (CDE) is a local
 
 Four words appear throughout the app:
 
-- **Forma folder:** a discipline’s ACC folder on your PC, kept in sync by Autodesk Desktop Connector.
+- **Cloud folder:** a discipline’s ACC folder on your PC, kept in sync by Autodesk Desktop Connector.
 - **Server folder:** where consumed models are copied for your team to link.
 - **Live model:** a model your own team works in, on your server.
 - **Package:** the folder of copies that a transmittal makes.
@@ -73,7 +73,7 @@ Get-FileHash .\BIMigo-Setup-1.0.0.exe
 ```
 
 ```text
-45102BACC4FA0A27E8B4ECC6618696D74932901907E0656568DF44C23DB913B6
+B23D0367FF5DB4BD814A660DBF40E5A1B9D7134A5EF0286BA400F4B12E0BE591
 ```
 
 ### Update or remove
@@ -84,7 +84,7 @@ Closing the window doesn’t stop BIMigo: it keeps checking from the tray, next 
 
 ## Set up a project
 
-A project needs a name, its publishing days, and a Forma folder for each discipline. Choose **Add project** in the main window, fill in the form and choose **Save project**.
+A project needs a name, its publishing days, and a cloud folder for each discipline. Choose **Add project** in the main window, fill in the form and choose **Save project**.
 
 ![The project form with its name, publishing days and disciplines](images/project-form.png)
 
@@ -93,11 +93,11 @@ A project needs a name, its publishing days, and a Forma folder for each discipl
 | Publishing days and time | When your team shares models. Pick one day or several |
 | Shared folder link | Optional. The ACC folder’s web address, for the email |
 | Code | The discipline, such as ARC, STR, MEP or ID |
-| Forma folder | The discipline’s model folder in Desktop Connector |
+| Cloud folder | The discipline’s model folder in Desktop Connector |
 | Server folder | Where consumed models are copied. Not needed for a live discipline |
 | File types | `*.rvt` unless you need more, such as `*.rvt;*.nwc` |
 | To transmit | The main models to send, usually the federated or sheets model |
-| NWC folder on Forma | Leave empty to use the `NWC` or `NVS` folder next to the `RVT` folder |
+| NWC folder in the cloud | Leave empty to use the `NWC` or `NVS` folder next to the `RVT` folder |
 
 Tick **Live on the server** for the disciplines your own team models. Nothing is copied for them and they get no new-model alerts, but publish reminders still apply.
 
@@ -113,19 +113,19 @@ The headline says what needs doing across all projects, and each discipline has 
 
 | Status | Meaning |
 | --- | --- |
-| Published | The newest model on Forma is no more than 7 days old |
+| Published | The newest model in the cloud is no more than 7 days old |
 | Publish today | It’s a publishing day, the time has passed, and nothing was published today |
 | Overdue | Nothing was published in the 7 days before the last publishing time, or since |
 | Next publish | Nothing is due. The next publishing day is shown |
 
-Choosing this button opens the Forma folder. It doesn’t publish anything.
+Choosing this button opens the cloud folder. It doesn’t publish anything.
 
 ### New models
 
 | Status | Meaning |
 | --- | --- |
-| 2 new models | Forma has models that are newer than your server copies, or missing there. Choose it to see the list |
-| Up to date | The server has the same models as Forma |
+| 2 new models | The cloud has models that are newer than your server copies, or missing there. Choose it to see the list |
+| Up to date | The server has the same models as the cloud |
 | No server folder | Set one with **Edit** to get these alerts |
 | Not used | The discipline is live on the server |
 
@@ -133,17 +133,17 @@ Windows notifications announce new models, publishing days and overdue disciplin
 
 ## Consume models
 
-**Consume** copies a discipline’s models from the Forma folder to the server folder and replaces files with the same name. **Consume all** does it for every discipline in the project that isn’t live.
+**Consume** copies a discipline’s models from the cloud folder to the server folder and replaces files with the same name. **Consume all** does it for every discipline in the project that isn’t live.
 
 1. Choose **2 new models** to see what changed, or go straight to **Consume**.
 2. Wait for the button to say how many models were copied.
 3. Choose the copy button under **Message** to get a ready text for your team, then paste it into Teams or an email.
 
-![The list of new models, with their dates on Forma and on the server](images/new-models.png)
+![The list of new models, with their dates in the cloud and on the server](images/new-models.png)
 
 - Models that are already up to date are skipped. To copy them anyway, right-click **Consume** and choose **Copy everything again**.
 - Every file is checked while it’s copied. One that Desktop Connector hasn’t fully downloaded is refused, and your server copy stays as it was.
-- Only the Forma folder itself is read, not the folders inside it.
+- Only the cloud folder itself is read, not the folders inside it.
 
 ## Transmit models
 
@@ -159,7 +159,7 @@ BIMigo remembers these choices for each project.
 
 ### Folders inside the package
 
-- **Same folders as on Forma:** each model goes into the folder it has on ACC, and the links are written to match.
+- **Same folders as in the cloud:** each model goes into the folder it has on ACC, and the links are written to match.
 - **All in one folder:** the package is flat. Publishing still puts each model in its own folder on ACC.
 
 With the first choice, the **Destination** step lists every model with its folder:
@@ -169,8 +169,8 @@ With the first choice, the **Destination** step lists every model with its folde
 | Same place | Nothing. The model is already on ACC |
 | New, check the folder | BIMigo suggests a folder. Change it if it’s wrong |
 | In two folders. Choose one | Pick the folder that counts |
-| Choose a folder | Pick a folder, or **Not on Forma** to keep the model off ACC |
-| Forma folder not found | Check the discipline’s folder with **Edit** |
+| Choose a folder | Pick a folder, or **Not in the cloud** to keep the model off ACC |
+| Cloud folder not found | Check the discipline’s folder with **Edit** |
 
 ![The Destination step with the folder and status of each model](images/transmit-folders.png)
 
@@ -185,7 +185,7 @@ Stopping lets the current model finish first. Don’t send a package that was st
 Publishing replaces each model wherever it is in the ACC shared folder, and everyone on the project gets the new version. **Publish** appears in the transmit window after a successful transmittal. Once that window is closed, transmit again to publish.
 
 1. Choose **Publish** in the finished transmittal.
-2. Check **Goes to** and **On Forma now** for every model. Choose **Don’t publish** for any you want to leave out.
+2. Check **Goes to** and **In the cloud now** for every model. Choose **Don’t publish** for any you want to leave out.
 3. Choose **Publish** with the number of models.
 4. Keep Desktop Connector running until it has uploaded them.
 
