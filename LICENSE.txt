@@ -1,0 +1,22 @@
+BIMigo license
+
+Copyright (c) 2026 Mostafa Rashed
+
+1. You may install and use BIMigo free of charge, for personal and
+   professional work, on as many computers as you like.
+
+2. You may share the unchanged installer free of charge, together with
+   this license.
+
+3. You may not sell BIMigo, change it, or publish a changed version of it.
+
+4. BIMIGO IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. TO THE EXTENT THE LAW ALLOWS, THE AUTHOR IS NOT LIABLE FOR ANY
+   CLAIM, DAMAGE OR LOSS, INCLUDING LOST OR DAMAGED MODELS OR DATA, THAT
+   COMES FROM USING IT. You are responsible for checking your models and for
+   keeping backups.
+
+5. There is no promise of support or updates.
+
+BIMigo includes third-party software under its own terms, which this
+license does not change. See THIRD-PARTY-NOTICES.txt.
