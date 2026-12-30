@@ -7,7 +7,7 @@ A sidekick for BIM coordinators whose team works on a local server and shares Re
 Free to use, also at work. No administrator rights needed.
 
 > [!IMPORTANT]
-> Try BIMigo on a test project first, above all publishing. It replaces models in your ACC folders, and everyone on the project gets the new version.
+> Try BIMigo on a test project first, above all publishing. It replaces models in your cloud folders, and everyone on the project gets the new version.
 
 ## Contents
 
@@ -17,7 +17,7 @@ Free to use, also at work. No administrator rights needed.
 - [The main window](#the-main-window)
 - [Consume models](#consume-models)
 - [Transmit models](#transmit-models)
-- [Publish to ACC](#publish-to-acc)
+- [Publish to the cloud](#publish-to-the-cloud)
 - [Export NWCs](#export-nwcs)
 - [Contacts and the email draft](#contacts-and-the-email-draft)
 - [Safety rules](#safety-rules)
@@ -28,24 +28,24 @@ Free to use, also at work. No administrator rights needed.
 
 ## What BIMigo does
 
-BIMigo is a Windows app for BIM coordinators whose team works on a local server and shares Revit models through Autodesk Construction Cloud (ACC). It watches the project folders, says what needs doing, and does the copying, packaging and exporting. This documentation describes version 1.0.0.
+BIMigo is a Windows app for BIM coordinators whose team works on a local server and shares Revit models in the cloud. It watches the project folders, says what needs doing, and does the copying, packaging and exporting. This documentation describes version 1.0.0.
 
-It is made for companies whose internal common data environment (CDE) is a local server. The server and ACC aren’t connected, so someone carries models between them by hand, and BIMigo takes over that work. Teams that already work fully in the cloud don’t need it.
+It is made for companies whose internal common data environment (CDE) is a local server. The server and the cloud aren’t connected, so someone carries models between them by hand, and BIMigo takes over that work. Teams that already work fully in the cloud don’t need it.
 
 | Job | What BIMigo does |
 | --- | --- |
-| Consume | Copies other teams’ new models from ACC to your server |
+| Consume | Copies other teams’ new models from the cloud to your server |
 | Publish reminders | Tells you when a discipline is due or overdue to share |
 | Transmit | Packages your models with their links, ready to send |
-| Publish | Puts the packaged models in their folders on ACC |
+| Publish | Puts the packaged models in their cloud folders |
 | Export NWC | Exports models for Navisworks in the background |
 | Email | Drafts the announcement for you to check and send |
 
-![Diagram: other teams' models go from ACC to your server with Consume. Your live models go through a package or as NWCs to ACC, with Transmit, Export and Publish](images/how-models-move.png)
+![Diagram: other teams' models go from the cloud to your server with Consume. Your live models go through a package or as NWCs to the cloud, with Transmit, Export and Publish](images/how-models-move.png)
 
 Four words appear throughout the app:
 
-- **Cloud folder:** a discipline’s ACC folder on your PC, kept in sync by Autodesk Desktop Connector.
+- **Cloud folder:** a discipline’s shared folder on your PC, kept in sync by Autodesk Desktop Connector.
 - **Server folder:** where consumed models are copied for your team to link.
 - **Live model:** a model your own team works in, on your server.
 - **Package:** the folder of copies that a transmittal makes.
@@ -56,7 +56,7 @@ BIMigo installs from one file, for your Windows account only, without administra
 
 ### What you need
 
-- Windows with Autodesk Desktop Connector, signed in to your ACC projects.
+- Windows with Autodesk Desktop Connector, signed in to your cloud projects.
 - Revit 2024 with Autodesk’s Navisworks NWC exporter for NWC export, and with eTransmit for clean-up. Everything else works without Revit.
 - Outlook for the email draft, or another default mail app.
 
@@ -91,7 +91,7 @@ A project needs a name, its publishing days, and a cloud folder for each discipl
 | Field | What to enter |
 | --- | --- |
 | Publishing days and time | When your team shares models. Pick one day or several |
-| Shared folder link | Optional. The ACC folder’s web address, for the email |
+| Shared folder link | Optional. The cloud folder’s web address, for the email |
 | Code | The discipline, such as ARC, STR, MEP or ID |
 | Cloud folder | The discipline’s model folder in Desktop Connector |
 | Server folder | Where consumed models are copied. Not needed for a live discipline |
@@ -159,17 +159,17 @@ BIMigo remembers these choices for each project.
 
 ### Folders inside the package
 
-- **Same folders as in the cloud:** each model goes into the folder it has on ACC, and the links are written to match.
-- **All in one folder:** the package is flat. Publishing still puts each model in its own folder on ACC.
+- **Same folders as in the cloud:** each model goes into the folder it has there, and the links are written to match.
+- **All in one folder:** the package is flat. Publishing still puts each model in its own folder in the cloud.
 
 With the first choice, the **Destination** step lists every model with its folder:
 
 | Status | What to do |
 | --- | --- |
-| Same place | Nothing. The model is already on ACC |
+| Same place | Nothing. The model is already in the cloud |
 | New, check the folder | BIMigo suggests a folder. Change it if it’s wrong |
 | In two folders. Choose one | Pick the folder that counts |
-| Choose a folder | Pick a folder, or **Not in the cloud** to keep the model off ACC |
+| Choose a folder | Pick a folder, or **Not in the cloud** to leave it out when you publish |
 | Cloud folder not found | Check the discipline’s folder with **Edit** |
 
 ![The Destination step with the folder and status of each model](images/transmit-folders.png)
@@ -180,9 +180,9 @@ The result lists every model that failed or wasn’t cleaned up, with the reason
 
 Stopping lets the current model finish first. Don’t send a package that was stopped halfway.
 
-## Publish to ACC
+## Publish to the cloud
 
-Publishing replaces each model wherever it is in the ACC shared folder, and everyone on the project gets the new version. **Publish** appears in the transmit window after a successful transmittal. Once that window is closed, transmit again to publish.
+Publishing replaces each model wherever it is in the cloud’s shared folder, and everyone on the project gets the new version. **Publish** appears in the transmit window after a successful transmittal. Once that window is closed, transmit again to publish.
 
 1. Choose **Publish** in the finished transmittal.
 2. Check **Goes to** and **In the cloud now** for every model. Choose **Don’t publish** for any you want to leave out.
@@ -196,9 +196,9 @@ Publishing replaces each model wherever it is in the ACC shared folder, and ever
 - BIMigo looks for the same file name in the discipline’s own folders first, then in the rest of the shared folder.
 - Folders with “archive” or “superseded” in their name are ignored.
 - A new model gets a suggested folder, and a model in two folders needs your choice.
-- A renamed model counts as new. The old file stays on ACC.
+- A renamed model counts as new. The old file stays in the cloud.
 
-Links are adjusted to the ACC folders in a temporary copy, so the package itself stays as it is. A link to a model that isn’t on ACC is unloaded.
+Links are adjusted to the cloud folders in a temporary copy, so the package itself stays as it is. A link to a model that isn’t in the cloud is unloaded.
 
 ## Export NWCs
 
@@ -208,7 +208,7 @@ Links are adjusted to the ACC folders in a temporary copy, so the package itself
 2. Choose **Read**. BIMigo looks up each model’s 3D views, worksets, links and categories.
 3. Open **Settings** for a model, check its view and choices, and save.
 4. Tick the models and choose **Export**.
-5. Check the result, then choose **Publish** to copy the NWCs to their ACC folders.
+5. Check the result, then choose **Publish** to copy the NWCs to their cloud folders.
 
 ![The list of models to export, with their state](images/export-nwc.png)
 
@@ -267,8 +267,8 @@ With desktop Outlook, your signature is added. Without it, the draft opens in yo
 BIMigo works on copies and asks before anything reaches other people.
 
 - **Your live models are only read.** Clean-up, link repair and NWC export happen in copies.
-- **Nothing reaches ACC without your confirmation.** You see the full list of models and folders first.
-- **ACC folders stay as they are.** BIMigo never creates, moves or deletes folders or models there. It only adds models or replaces them with a new version.
+- **Nothing reaches the cloud without your confirmation.** You see the full list of models and folders first.
+- **Cloud folders stay as they are.** BIMigo never creates, moves or deletes folders or models there. It only adds models or replaces them with a new version.
 - **Emails are never sent.** They open as drafts.
 - **Incomplete models are refused.** This applies when you consume and when you transmit.
 
@@ -278,11 +278,11 @@ Consuming does replace the models in the server folder. Never choose a folder yo
 
 | What you see | Why | What to do |
 | --- | --- | --- |
-| Models are “not complete” when you consume | Desktop Connector hasn’t fully downloaded them | In File Explorer, right-click each model and choose **Free up space**, then consume again. If it keeps happening, download it from ACC in the browser |
+| Models are “not complete” when you consume | Desktop Connector hasn’t fully downloaded them | In File Explorer, right-click each model and choose **Free up space**, then consume again. If it keeps happening, download it from the cloud in the browser |
 | Models are “not copied” | They may be open in Revit on the server | Close them there and consume again |
 | Folder not found | The folder was renamed or moved, or the drive isn’t connected | Check the drive, then correct the folder with **Edit** |
 | The model keeps changing | Someone is syncing it | Try again in a few minutes |
-| The path is too long for Revit | The output folder and the ACC folders together are too long | Choose a shorter output folder, such as `C:\Transmitted` |
+| The path is too long for Revit | The output folder and the cloud folders together are too long | Choose a shorter output folder, such as `C:\Transmitted` |
 | Clean-up can’t be ticked | Revit 2024 or eTransmit isn’t installed | Install it, or transmit without clean-up |
 | A model isn’t cleaned up | It’s from another Revit version | It’s in the package, but unchanged. Clean it in its own version if needed |
 | Revit asks about an unsigned add-in | BIMigo’s Revit add-in is new or was updated | Choose **Always Load** if you trust BIMigo |
